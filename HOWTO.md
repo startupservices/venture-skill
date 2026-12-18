@@ -139,4 +139,4 @@ Useful things to include:
 - What you had to correct more than once.
 - Anything in this guide that was wrong or unclear.
 
-Reports of what worked are as useful as reports of what didn't. Everyone with access to this repo can read its issues, so leave out client names and confidential details.
+Reports of what worked are as useful as reports of what didn't. Issues are public, so leave out client names and confidential details.

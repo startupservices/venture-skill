@@ -1,6 +1,7 @@
 {
   "name": "venture",
-  "version": "1.0.3",
+  "version": "1.0.4",
+  "license": "MIT",
   "description": "Take a startup idea to a deep business concept and a working prototype: rich data, what people know, the field, the concept from business model canvas to journeys, then every screen and a steel thread that works.",
   "keywords": ["venture", "startup", "lean startup", "design thinking", "domain-driven design", "prototype"]
 }

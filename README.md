@@ -20,7 +20,7 @@ It runs five stages, each building on the one before:
 
 ## Install
 
-The repo is private, so you need a GitHub account that has been given access. Sign in to git with it first, for example with `gh auth login`. Then, in Claude Code:
+In Claude Code:
 
 ```
 /plugin marketplace add https://github.com/startupservices/venture-skill.git
@@ -65,3 +65,7 @@ Put confidential documents in `<name>/secure/`. The skill tells agents never to 
 ## Feedback
 
 Please open an issue: https://github.com/startupservices/venture-skill/issues. Leave out client names and confidential details.
+
+## Licence
+
+[MIT](LICENSE). The worked example quotes public sources, and those quotations belong to their authors.
