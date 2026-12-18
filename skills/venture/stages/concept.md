@@ -5,7 +5,7 @@ One document, `docs/concept/concept.md`, written from the beginning for a reader
 ## Before writing
 
 1. **Read the lead's words, `docs/domain/` and `docs/evidence/` in full.**
-2. **Read a worked example in full.** `examples/README.md`, beside the skill, says which file to read. Match its depth.
+2. **Read a worked example in full.** `examples/README.md`, beside the skill, says which file to read. Match its depth, not its sentences, which are often too long. "How to write" in `SKILL.md` says how the prose should read.
 3. **Send out the research** in parallel. One agent for each question, with a full brief, each writing a file of several thousand words in `docs/concept/research/`:
    - how the real client or business lives today, its systems, and where they fail to join up;
    - what you have already built that this can use;
