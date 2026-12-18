@@ -20,10 +20,10 @@ It runs five stages, each building on the one before:
 
 ## Install
 
-In Claude Code:
+The repo is private, so you need a GitHub account that has been given access. Sign in to git with it first, for example with `gh auth login`. Then, in Claude Code:
 
 ```
-/plugin marketplace add git@bitbucket.org:startupservices/venture-skill.git
+/plugin marketplace add https://github.com/startupservices/venture-skill.git
 /plugin install venture@venture
 ```
 
