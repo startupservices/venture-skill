@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tally: the whole product on one page</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style type="text/tailwindcss">
+  @layer utilities { .tabular { font-variant-numeric: tabular-nums; } }
+  @layer components {
+    .card  { @apply bg-white rounded-xl border border-slate-200 p-5 mb-6; }
+    .h2    { @apply text-lg font-semibold text-slate-900 mb-2; }
+    .h3    { @apply text-base font-semibold text-slate-800 mt-5 mb-1; }
+    .th    { @apply text-left font-semibold text-slate-600 text-xs uppercase tracking-wide
+                    border-b border-slate-300 py-2 px-2; }
+    .td    { @apply border-b border-slate-100 py-1.5 px-2 align-top; }
+    .prose-body ul { @apply list-disc pl-6 mb-3 space-y-1; }
+    .prose-body ol { @apply list-decimal pl-6 mb-3 space-y-1; }
+    .prose-body code { @apply bg-slate-100 rounded px-1 text-xs; overflow-wrap: anywhere; }
+    .prose-body pre { @apply bg-slate-900 text-slate-100 rounded-lg p-4 text-xs overflow-x-auto mb-3; }
+    .prose-body pre code { @apply bg-transparent p-0; }
+    .prose-body p { @apply mb-3 leading-relaxed; }
+    .prose-body a { @apply text-blue-700 underline; }
+  }
+</style>
+<style>
+  .report-shell { max-width: 1280px; }
+  .report-shell.report-shell--wide { max-width: 1500px; }
+</style>
+<style>
+/* The venture page standard: the reference concept page's styles (chosen 14 Dec 2026). build.sh adds it to every page. */
+col{width:auto!important}
+figcaption{font-size:13px;color:#64748b;margin:6px 0 22px}
+.report-shell{max-width:1360px}
+.prose-body blockquote{border-left:4px solid #0f766e;background:#f0fdfa;padding:10px 16px;margin:10px 0 14px;border-radius:0 8px 8px 0}
+.prose-body blockquote p:last-child{margin-bottom:0}
+.prose-body h3{margin-top:30px!important;padding-top:14px;border-top:1px solid #e2e8f0;font-size:17px!important}
+.prose-body pre.mermaid{text-align:center}
+.react-flow__controls{display:flex;flex-direction:row;margin:6px!important}
+
+/* The canvases: a business model canvas, an empathy map and a value proposition canvas. */
+.canvas{display:grid;gap:0;border:1.5px solid #0f766e;border-radius:10px;overflow:hidden;margin:18px 0 14px;background:#fff;font-size:13px;line-height:1.45}
+.canvas .cell{padding:12px 14px;border:.5px solid #99b8b4}
+.canvas h4{margin:0 0 6px!important;font-size:12px!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.04em;color:#0f766e!important}
+.canvas ul,.canvas ol{margin:0 0 8px!important;padding-left:16px!important}
+.canvas ul{list-style:disc}.canvas ol{list-style:decimal;padding-left:20px!important}
+.canvas li{margin:0 0 4px!important;font-size:13px!important}
+.canvas p{margin:0 0 6px!important;font-size:13px!important}
+.bmc{grid-template-columns:repeat(10,1fr);grid-template-areas:"kp kp ka ka vp vp cr cr cs cs" "kp kp kr kr vp vp ch ch cs cs" "co co co co co rs rs rs rs rs"}
+.bmc .kp{grid-area:kp}.bmc .ka{grid-area:ka}.bmc .kr{grid-area:kr}.bmc .vp{grid-area:vp;background:#f0fdfa}.bmc .cr{grid-area:cr}.bmc .ch{grid-area:ch}.bmc .cs{grid-area:cs}.bmc .co{grid-area:co;background:#fffbeb}.bmc .rs{grid-area:rs;background:#f0fdf4}
+.empathy{grid-template-columns:repeat(8,1fr);grid-template-areas:"says says says who who thinks thinks thinks" "does does does who who feels feels feels" "pains pains pains pains gains gains gains gains"}
+.empathy .says{grid-area:says}.empathy .thinks{grid-area:thinks}.empathy .does{grid-area:does}.empathy .feels{grid-area:feels}.empathy .pains{grid-area:pains;background:#fff1f2}.empathy .gains{grid-area:gains;background:#f0fdf4}
+.empathy .who{grid-area:who;background:#134e4a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:700}
+.empathy .who p{color:#fff!important;font-size:15px!important;margin:0!important}
+.empathy .who p em{display:block;margin-top:6px;font-size:12px;font-weight:400;color:#ccebe6}
+.vpc{grid-template-columns:1fr 1fr}.vpc .offer{background:#f0fdfa}.vpc .side{padding:16px 18px}.vpc .side h4{margin-top:10px!important}
+@media(max-width:800px){.bmc,.empathy,.vpc{display:block}}
+
+</style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans text-sm">
+<div class="report-shell mx-auto p-4 md:p-8">
+  <div class="bg-gradient-to-r from-slate-900 to-slate-700 text-white rounded-xl p-6 mb-6">
+    <h1 class="text-2xl font-semibold">Tally: the whole product on one page</h1>
+    <p class="mt-1 text-slate-300 text-sm">Worked example</p>
+  </div>
+<div class="card prose-body">
+<blockquote>
+<p><strong>Not yet shown to the lead.</strong> This is a headless run (2026-12-17): nobody could review it. This is the version the prototype will draw. When the lead corrects it, the correction becomes a new line in client-list.md and nothing here is dropped; if the lead rejects it, the shape is redrawn before any screen.</p>
+</blockquote>
+<p><strong>The product in one line.</strong> A trustee’s workbench and record for South African sectional title schemes of 10 to 40 units, with or without a managing agent: <em>run your complex well in an evening a week, and be able to prove every decision you made.</em> Full concept: <a href="concept.html">concept.md</a>. Screen ids are defined in its <a href="concept.html#the-product-screen-by-screen">screen list</a>. Mopanie Gardens is sample data.</p>
+<p><strong>What a trustee meets first.</strong> <strong>Today (S01)</strong>: where you are (month, year, AGM countdown, arrears, reserve against plan; in oversight mode the agent’s status), what matters now (ranked cards with the rule and the deadline), what to do next (one button per card, work prepared). Owners meet <strong>S71</strong>; bookkeeper, auditor and broker meet their rooms <strong>S82–S84</strong>.</p>
+
+</div>
+<div class="card prose-body">
+<h2 class="h2" id="the-whole-product">The whole product</h2>
+<div class="overflow-x-auto"><table class="w-full text-sm mb-3">
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th class="th">#</th>
+<th class="th">Capability</th>
+<th class="th">Its screens</th>
+<th class="th">Place in the menu</th>
+<th class="th">What the buyer stops doing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="td">C1</td>
+<td class="td">Levies &amp; the levy roll</td>
+<td class="td">S10, S11, S12, S13</td>
+<td class="td">Money › Levies</td>
+<td class="td">Copying last month’s spreadsheet row; guessing whether a charge is lawful; late levy notices</td>
+</tr>
+<tr>
+<td class="td">C2</td>
+<td class="td">Bank matching &amp; receipts</td>
+<td class="td">S15, S16, S17</td>
+<td class="td">Money › Bank</td>
+<td class="td">Ticking credits by eye; “unknown deposits”; reminders to people who paid</td>
+</tr>
+<tr>
+<td class="td">C3</td>
+<td class="td">Arrears &amp; collections</td>
+<td class="td">S21, S22, S23, S24, S25, S26, S27</td>
+<td class="td">Money › Arrears</td>
+<td class="td">Waiting months; typing final notices from last year’s Word file; interest by hand; self-help against tenants</td>
+</tr>
+<tr>
+<td class="td">C4</td>
+<td class="td">Funds, banking &amp; payment approvals</td>
+<td class="td">S18, S19, S28, S29, S30, S20</td>
+<td class="td">Money › Payments; Money › Bank</td>
+<td class="td">One-signature payments; invoices on WhatsApp; skipped reserve transfers; CSOS levy as income</td>
+</tr>
+<tr>
+<td class="td">C5</td>
+<td class="td">Budget &amp; the AGM levy cycle</td>
+<td class="td">S31, S13</td>
+<td class="td">Money › Plan</td>
+<td class="td">Last year’s budget plus inflation; special levies to cover overruns</td>
+</tr>
+<tr>
+<td class="td">C6</td>
+<td class="td">Reserve fund &amp; the 10-year plan</td>
+<td class="td">S32, S33, S34</td>
+<td class="td">Money › Plan</td>
+<td class="td">Treating 25% as a target; the special-levy shock; a one-page plan from years ago</td>
+</tr>
+<tr>
+<td class="td">C7</td>
+<td class="td">Maintenance &amp; works</td>
+<td class="td">S35, S36, S37, S38, S39, S40, S41</td>
+<td class="td">Building › Maintenance</td>
+<td class="td">Arguing whose it is; uncompared quotes; contractors without COIDA; Bay Ridge’s 37 months</td>
+</tr>
+<tr>
+<td class="td">C8</td>
+<td class="td">Insurance &amp; claims</td>
+<td class="td">S43, S44, S45</td>
+<td class="td">Building › Insurance</td>
+<td class="td">Lost AOLs; two excesses for one burst; excess on the levy account; forgotten valuations</td>
+</tr>
+<tr>
+<td class="td">C9</td>
+<td class="td">Meetings &amp; resolutions</td>
+<td class="td">S46, S47, S48, S49, S50, S51, S52, S53, S54</td>
+<td class="td">Governance › Meetings</td>
+<td class="td">Failed quorum; defective proxies; minutes weeks late; WhatsApp decisions lost; old resolutions applied blindly</td>
+</tr>
+<tr>
+<td class="td">C10</td>
+<td class="td">Rules &amp; conduct</td>
+<td class="td">S55, S56, S57, S58, S59</td>
+<td class="td">Governance › Rules</td>
+<td class="td">Enforcing unlodged house rules; fines without hearings; consents without conditions</td>
+</tr>
+<tr>
+<td class="td">C11</td>
+<td class="td">Records &amp; compliance</td>
+<td class="td">S61, S62, S63, S64, S65, S66, S67, S20</td>
+<td class="td">Governance › Records</td>
+<td class="td">Missing the AGM, audit, CS 2, CSOS levy, valuation, tax; the March shoebox; refusing or oversharing records</td>
+</tr>
+<tr>
+<td class="td">C12</td>
+<td class="td">Owners’ portal &amp; communication</td>
+<td class="td">S68, S69, S70, S71, S72, S73, S74, S75, S76</td>
+<td class="td">People › Owners (portal separate)</td>
+<td class="td">Answering on WhatsApp at night; notices to the wrong address; opaque statements</td>
+</tr>
+<tr>
+<td class="td">C13</td>
+<td class="td">Handover</td>
+<td class="td">S77</td>
+<td class="td">People › Handover</td>
+<td class="td">Handing over a box; new trustees signing what they cannot check</td>
+</tr>
+<tr>
+<td class="td">C14</td>
+<td class="td">Working with a managing agent</td>
+<td class="td">S78, S79, S80, S81</td>
+<td class="td">People › Agent (with-agent mode only)</td>
+<td class="td">Trusting a PDF pack; not seeing their own bank balance; renewing without facts</td>
+</tr>
+<tr>
+<td class="td">C15</td>
+<td class="td">Scheme set-up &amp; registers (inferred)</td>
+<td class="td">S05, S06, S67, S02</td>
+<td class="td">Settings</td>
+<td class="td">Months of reconstruction after leaving an agent</td>
+</tr>
+<tr>
+<td class="td">C16</td>
+<td class="td">Sales &amp; transfers (inferred)</td>
+<td class="td">S26, S68</td>
+<td class="td">Money › Arrears; People › Owners</td>
+<td class="td">Paying agents clearance fees; charging buyers for sellers’ arrears</td>
+</tr>
+<tr>
+<td class="td">C17</td>
+<td class="td">Special levies &amp; improvements (inferred)</td>
+<td class="td">S14, S42</td>
+<td class="td">Money › Levies; Building › Maintenance</td>
+<td class="td">Disputed special levies; calling improvements repairs</td>
+</tr>
+<tr>
+<td class="td">C18</td>
+<td class="td">Utilities recovery (inferred)</td>
+<td class="td">S10, S12 (utility lines)</td>
+<td class="td">Money › Levies</td>
+<td class="td">Meter sheets in spreadsheets; utility arrears hidden in levy arrears</td>
+</tr>
+<tr>
+<td class="td">C19</td>
+<td class="td">The rules assistant (inferred)</td>
+<td class="td">S60</td>
+<td class="td">Governance › Rules</td>
+<td class="td">Googling the law; forum answers</td>
+</tr>
+<tr>
+<td class="td">—</td>
+<td class="td">Today and tasks</td>
+<td class="td">S01, S03</td>
+<td class="td">Today</td>
+<td class="td">Remembering what is due</td>
+</tr>
+<tr>
+<td class="td">—</td>
+<td class="td">Outside rooms</td>
+<td class="td">S82, S83, S84</td>
+<td class="td">Separate doors</td>
+<td class="td">Emailing statements, packs and claim documents in pieces</td>
+</tr>
+</tbody>
+</table></div>
+
+</div>
+<div class="card prose-body">
+<h2 class="h2" id="the-menu">The menu</h2>
+<ul>
+<li><strong>Today</strong> — S01, S03</li>
+<li><strong>Money</strong> — Levies (S10–S14) · Bank (S15–S20) · Arrears (S21–S27) · Payments (S28–S30) · Plan (S31–S34)</li>
+<li><strong>Building</strong> — Maintenance (S35–S42) · Insurance (S43–S45)</li>
+<li><strong>Governance</strong> — Meetings (S46–S54) · Rules (S55–S60) · Records (S61–S67)</li>
+<li><strong>People</strong> — Owners (S68–S70) · Agent (S78–S81, with-agent mode only) · Handover (S77)</li>
+<li><strong>Settings</strong> — S02, S05, S06</li>
+<li><strong>Owner &amp; tenant portal</strong> (own door) — S71–S76</li>
+<li><strong>Outside rooms</strong> (own doors) — S82 bookkeeper · S83 auditor · S84 broker</li>
+</ul>
+
+</div>
+<div class="card prose-body">
+<h2 class="h2" id="tiers">Tiers</h2>
+<div class="overflow-x-auto"><table class="w-full text-sm mb-3">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th class="th">Tier</th>
+<th class="th">For</th>
+<th class="th">Price proposed (excl. VAT)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="td">Self-managed</td>
+<td class="td">10–40 units, trustees run it</td>
+<td class="td">R599 a month (R5,990 a year); +R15 per unit above 40</td>
+</tr>
+<tr>
+<td class="td">Oversight</td>
+<td class="td">10–40 units with a managing agent</td>
+<td class="td">R349 a month</td>
+</tr>
+<tr>
+<td class="td">Lite</td>
+<td class="td">under 10 units</td>
+<td class="td">R249 a month</td>
+</tr>
+</tbody>
+</table></div>
+
+</div>
+<div class="card prose-body">
+<h2 class="h2" id="the-steel-thread-the-prototype-makes-work">The steel thread the prototype makes work</h2>
+<p>The November 2026 levy month for Mopanie Gardens (sample): levy run (R47,760.00) → bank CSV import → matching by reference with part, over and unmatched payments (receipts R46,580.00; unallocated R0.00) → owner balances and age analysis → interest by TR-2026-07 (R48.79 + R4.36) → PMR 25(2) final notice for section 7 (R3,379.39; R1.68 a day; act after 24 Nov) → reserve transfer R7,200.00 by two users → month-end pack (owners R2,927.39; admin R38,295.00; reserve R165,480.00). Working screens: S01, S10, S11, S12, S15, S16, S17, S20, S21, S22, S23, S29. Every other screen is drawn, not working.</p>
+
+</div>
+  <div class="text-xs text-gray-500 mt-10 mb-4 text-center">Generated 2026-12-18</div>
+</div>
+<script>
+  (function () {
+    function fitTables() {
+      var shell = document.querySelector('.report-shell');
+      if (!shell) return;
+      shell.classList.remove('report-shell--wide');
+      var tables = shell.querySelectorAll('table');
+      for (var i = 0; i < tables.length; i++) {
+        if (tables[i].scrollWidth > tables[i].parentElement.clientWidth + 1) {
+          shell.classList.add('report-shell--wide');
+          return;
+        }
+      }
+    }
+    window.addEventListener('load', function () { fitTables(); setTimeout(fitTables, 250); });
+    window.addEventListener('resize', fitTables);
+  })();
+</script>
+</body>
+</html>

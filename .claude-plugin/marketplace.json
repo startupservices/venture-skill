@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "venture",
+  "owner": { "name": "venture" },
+  "metadata": {
+    "description": "The venture skill, installable from this repo."
+  },
+  "plugins": [
+    {
+      "name": "venture",
+      "source": "./",
+      "description": "Take a startup idea to a deep business concept and a working prototype.",
+      "category": "productivity",
+      "keywords": ["venture", "startup", "concept", "prototype"]
+    }
+  ]
+}

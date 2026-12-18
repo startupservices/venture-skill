@@ -1,0 +1,59 @@
+---
+name: venture
+description: Take a startup idea to a deep business concept and a working prototype - rich data, what people know, the field, the concept from business model canvas to journeys, then every screen and a steel thread that works. `/venture run <idea>` goes end to end, several ideas run in parallel, `/venture <stage> <name>` runs one stage, `/venture status` lists them. Use when someone says "run this idea through the process", "develop this concept", "lean startup, design thinking and DDD", "new venture" or "run these ideas in parallel".
+argument-hint: <run|status|data|workshop|digest|concept|prototype> [venture] [words]
+---
+
+# /venture: from an idea to a deep concept and a prototype
+
+Four things make it work:
+
+1. **Rich data.** Real records, documents, systems and past work.
+2. **Human insight.** What the lead, the partner and the client know and want.
+3. **Standard process and artefacts,** from Lean Startup, Design Thinking and Domain-Driven Design.
+4. **Agents that hold all of it in context.**
+
+The lead is the person running the venture. The partner brings the field and its records. The client is the business the product serves.
+
+## The stages
+
+| Order | Stage | What it does | Leaves behind |
+|---|---|---|---|
+| 1 | `data` | Gathers the real records and makes them safe to use | `data/` |
+| 2 | `workshop` | Captures what the lead, the partner and the client said | `docs/workshops/`, `docs/evidence/client-list.md` |
+| 3 | `digest` | Learns the field, down to how one real case is worked | `docs/domain/` |
+| 4 | `concept` | Writes the whole concept, from business model canvas to steel thread | `docs/concept/concept.md` |
+| 5 | `prototype` | Draws every screen on one modelled business, then makes the steel thread work | `docs/concept/mockups/`, `apps/` |
+
+Each stage is a file in `stages/` beside this one. To run a stage, read its file in full and follow it.
+
+**Each stage builds on the one before.** The concept is written from the data and the field. The screens are drawn from the concept.
+
+## `run`
+
+1. Make the folder if there is none: a git repo named `<name>/` in the folder this session started in. Put `secure/` and `data/raw/` in `.gitignore`. Save the idea in the lead's own words, in full, at the top of `docs/evidence/client-list.md`.
+2. Run the stages in order, and commit after each. When something is missing, look for it in the records, then use the best substitute and carry on.
+3. Write the concept and draw the prototype in separate sessions or agents, so each starts with a clear context. Give each the full list of files to read.
+4. Keep `docs/venture.md` current: what the venture is, which stages are done, and links to the concept and the prototype. A new session carries on from there.
+5. Finish by telling the lead what to open.
+
+When the lead or the client says something new, rework the concept around it, and then the screens.
+
+## Several ideas
+
+Start one session for each, from the folder that holds the ventures:
+
+```bash
+claude --bg --name venture-<name> --permission-mode auto "/venture run <name> <the idea, in the lead's words>"
+```
+
+A prototype costs almost nothing, so run them all. `/venture status` reads each `docs/venture.md`, and lists what each venture is, how far it has got, and the links to open.
+
+## Always
+
+- **Cover the whole idea.** Never cut it down to a first version.
+- **Go deep.** The value is in managing the complexity of the real work.
+- **Never open `secure/`.** It holds a partner's raw documents.
+- **Nothing leaves the venture** without the lead's word.
+- **Never invent a fact.** Sample data on a screen says that it is sample data.
+- **Pages for people** are built with `page/build.py`, which carries the presentation standard: the page style, the canvases, and React Flow drawings. Open each one before handing it over.
