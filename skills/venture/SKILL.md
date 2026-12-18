@@ -19,7 +19,7 @@ The lead is the person running the venture. The partner brings the field and its
 
 | Order | Stage | What it does | Leaves behind |
 |---|---|---|---|
-| 1 | `data` | Gathers the real records and makes them safe to use | `data/` |
+| 1 | `data` | Gathers the real records and makes them usable | `data/` |
 | 2 | `workshop` | Captures what the lead, the partner and the client said | `docs/workshops/`, `docs/evidence/client-list.md` |
 | 3 | `digest` | Learns the field, down to how one real case is worked | `docs/domain/` |
 | 4 | `concept` | Writes the whole concept, from business model canvas to steel thread | `docs/concept/concept.md` |
@@ -53,7 +53,7 @@ A prototype costs almost nothing, so run them all. `/venture status` reads each 
 
 - **Cover the whole idea.** Never cut it down to a first version.
 - **Go deep.** The value is in managing the complexity of the real work.
-- **Never open `secure/`.** It holds a partner's raw documents.
+- **Never open `secure/`.** It holds a partner's confidential documents.
 - **Nothing leaves the venture** without the lead's word.
 - **Never invent a fact.** Sample data on a screen says that it is sample data.
 - **Pages for people** are built with `page/build.py`, which carries the presentation standard: the page style, the canvases, and React Flow drawings. Open each one before handing it over.

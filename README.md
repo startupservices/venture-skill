@@ -6,7 +6,7 @@ It runs five stages, each building on the one before:
 
 | Stage | What it does |
 |---|---|
-| `data` | Gathers the real records and makes them safe to use |
+| `data` | Gathers the real records and makes them usable |
 | `workshop` | Captures what the lead, the partner and the client said |
 | `digest` | Learns the field, down to how one real case is worked |
 | `concept` | Writes the whole concept, from business model canvas to steel thread |
@@ -58,11 +58,4 @@ claude --bg --name venture-<name> --permission-mode auto "/venture run <name> <t
 
 ## A partner's own documents
 
-Put them in `<name>/secure/`. Agents never open that folder. Make a key file outside the repo that maps each real name to a placeholder, then make the safe copy:
-
-```bash
-python3 -I <skill>/tools/safe_copy.py apply <name>/secure --out <name>/data/safe --key ~/keys/<name>.json --scale
-python3 -I <skill>/tools/safe_copy.py check <name>/data --key ~/keys/<name>.json
-```
-
-The top of `safe_copy.py` shows the key's format.
+Put confidential documents in `<name>/secure/`. The skill tells agents never to open that folder, and git ignores it. It does not disguise documents for you. Decide what agents may work from, remove what they should not see, and put the result in `<name>/data/raw/`.
