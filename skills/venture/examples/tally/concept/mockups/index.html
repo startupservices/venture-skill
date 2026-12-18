@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tally · mockups (sample data)</title>
+<link rel="stylesheet" href="assets/shell.css">
+<script>
+  /* Errors are written into the page so headless checks can find them (#js-errors). */
+  window.__tallyErrors = [];
+  window.onerror = function (msg, src, line, col, err) {
+    window.__tallyErrors.push(msg + ' @ ' + (src || '').split('/').pop() + ':' + line);
+    var b = document.getElementById('js-errors');
+    if (b) { b.classList.add('has'); b.insertAdjacentHTML('beforeend', '<div>JS ERROR: ' + String(msg).replace(/</g, '&lt;') + ' @ ' + (src || '').split('/').pop() + ':' + line + '</div>'); }
+  };
+</script>
+</head>
+<body>
+  <!-- The permanent sample-data marker: never remove. -->
+  <div class="sample-bar" role="note"><b>SAMPLE DATA</b> Mopanie Gardens is fictional: its people, contractors and every amount are invented. The rules cited are real.</div>
+  <div class="sample-corner">SAMPLE · FICTIONAL SCHEME</div>
+  <header class="topbar" id="topbar"></header>
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" aria-label="Menu"></nav>
+    <div class="main" id="main">
+      <main class="content" id="content"><div class="muted">Loading the sample world…</div></main>
+      <aside class="notes" id="notes" aria-label="Notes on this screen"></aside>
+    </div>
+  </div>
+  <button class="btn small notes-toggle" id="notes-toggle" data-action="shell:toggle-notes">Hide notes</button>
+  <div class="scrim" id="scrim"></div>
+  <div id="js-errors"></div>
+
+<script>
+  /* Load order: the world (data/README.md), then the UI kit and shell, then every screen file.
+     A missing file is skipped (logged as a warning), so screens can be added one file at a time. */
+  var FILES = [
+    'data/world-core.js',
+    'data/world-ledgers.js',      // generated: do not edit
+    'data/world-money.js',
+    'data/world-building.js',
+    'data/world-governance.js',
+    'data/world-comms.js',
+    'data/world-agent.js',
+    'assets/ui.js',
+    'assets/shell.js',
+    'assets/money.js',            // shared in-memory money actions (allocate, post) used by the levy, bank and arrears screens
+    /* ---- screens drawn by the shell agent ---- */
+    'screens/global.js',          // S01 S02 S03 S05 S06
+    'screens/levies.js',          // S10 S11 S12 S13 S14
+    'screens/bank.js',            // S15 S16 S17 S18 S19 S20
+    'screens/arrears.js',         // S21 S22 S23 S24 S25 S26 S27
+    /* ---- placeholders: screens drawn by the other agents (a missing file is fine) ---- */
+    'screens/payments-plan.js',   // S28–S34  Money › Payments, Plan
+    'screens/building.js',        // S35–S45  Building › Maintenance, Insurance
+    'screens/governance.js',      // S46–S60  Governance › Meetings, Rules
+    'screens/records.js',         // S61–S67  Governance › Records
+    'screens/people-portal.js',   // S68–S77  People › Owners, Handover; owner & tenant portal
+    'screens/agent-rooms.js'      // S78–S84  People › Agent (oversight); bookkeeper, auditor, broker rooms
+  ];
+  (function load(i) {
+    if (i >= FILES.length) {
+      if (window.Tally && window.Tally.start) window.Tally.start();
+      else document.getElementById('content').innerHTML = '<div class="callout red">The shell did not load (assets/shell.js).</div>';
+      return;
+    }
+    var s = document.createElement('script');
+    s.src = FILES[i];
+    s.onload = function () { load(i + 1); };
+    s.onerror = function () { console.warn('Tally: skipped missing file ' + FILES[i]); load(i + 1); };
+    document.body.appendChild(s);
+  })(0);
+</script>
+</body>
+</html>

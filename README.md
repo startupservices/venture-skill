@@ -42,6 +42,14 @@ It makes `<name>/` as a git repo and runs every stage. `docs/venture.md` in that
 - `/venture <stage> <name>` runs one stage again, for example after a workshop.
 - `/venture status` lists every venture in the folder and how far each has got.
 
+## How long a run takes
+
+A full run is long. The worked example in `skills/venture/examples/` took 3 hours 38 minutes and about $188 at API prices. It wrote a 33,000-word concept, 64,000 words on the field and 80 screens. On a subscription plan, a run that size can reach the plan's usage limit. The session can carry on later from `docs/venture.md`.
+
+To spread it out, run one stage at a time: `/venture data <name>`, then `workshop`, and so on.
+
+## Several ideas
+
 To run several ideas at once, start one background session for each:
 
 ```bash
