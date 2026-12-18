@@ -49,6 +49,25 @@ claude --bg --name venture-<name> --permission-mode auto "/venture run <name> <t
 
 A prototype costs almost nothing, so run them all. `/venture status` reads each `docs/venture.md`, and lists what each venture is, how far it has got, and the links to open.
 
+## How to write
+
+**The user's own writing preferences come first.** They may have set them for all their work, in their own `CLAUDE.md` or in a writing skill they have installed. Claude Code has already loaded that file into this session, so there is no need to open it. If they have a writing skill, load it before drafting. Where one of them disagrees with a rule below, theirs wins. The rules below cover whatever they leave open.
+
+These rules apply to everything a person will read: the concept, the domain files, the research, the words on the screens, and messages to the lead.
+
+- **One idea in each sentence.** Average under 20 words, and nothing over 30.
+- **Answer first.** Open each section with its conclusion, then support it.
+- **Use the plain word.** Where the field's own word matters, explain it the first time it appears.
+- **One name for each thing,** the one in `docs/domain/glossary.md`.
+- **Show the structure.** Parallel items are a list. Anything with the same fields for each item is a table. A sequence is a drawing.
+- **Bring the fact to the reader.** Don't send them to another file to understand a sentence. A link may say where a fact came from.
+- **Put a number or a real case behind each claim.**
+- **Keep the history out.** Say what is true now, not what an earlier version said.
+
+Going deep means more sections, cases and tables. It never means longer sentences. Quotations stay exactly as they were said.
+
+When work goes to another agent, put the user's preferences and these rules in its brief. Before handing a document over, read it through and split any sentence that needs reading twice.
+
 ## Always
 
 - **Cover the whole idea.** Never cut it down to a first version.

@@ -117,6 +117,16 @@ Then run the later stages again, so the correction reaches them:
 
 **Start a new session when you like.** `docs/venture.md` says where things stand, and each stage is saved in git, so you can always go back.
 
+## Make it write your way
+
+The skill has a short set of writing rules: short sentences, plain words, the answer first. Your own preferences override them.
+
+Put your preferences in `~/.claude/CLAUDE.md`, the file Claude Code reads in every session. For example:
+
+```
+Write in British English. Address the reader as "you". Keep paragraphs to three sentences.
+```
+
 ## Tell us how it went
 
 Please open an issue: https://github.com/startupservices/venture-skill/issues
