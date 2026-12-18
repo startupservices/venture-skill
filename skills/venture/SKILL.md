@@ -25,13 +25,13 @@ The lead is the person running the venture. The partner brings the field and its
 | 4 | `concept` | Writes the whole concept, from business model canvas to steel thread | `docs/concept/concept.md` |
 | 5 | `prototype` | Draws every screen on one modelled business, then makes the steel thread work | `docs/concept/mockups/`, `apps/` |
 
-Each stage is a file in `stages/` beside this one. To run a stage, read its file in full and follow it.
+Each stage is a file in `stages/` beside this one. To run a stage, read its file in full and follow it. If the venture's folder is not set up yet, do step 1 of `run` first. Commit when the stage is done, and keep `docs/venture.md` current.
 
 **Each stage builds on the one before.** The concept is written from the data and the field. The screens are drawn from the concept.
 
 ## `run`
 
-1. Make the folder if there is none: a git repo named `<name>/` in the folder this session started in. Put `secure/` and `data/raw/` in `.gitignore`. Save the idea in the lead's own words, in full, at the top of `docs/evidence/client-list.md`.
+1. Set up the folder: a git repo named `<name>/` in the folder this session started in. If the lead has already made the folder, keep what is in it and make it a git repo. Before the first commit, put `secure/` and `data/raw/` in `.gitignore`. Save the idea in the lead's own words, in full, at the top of `docs/evidence/client-list.md`.
 2. Run the stages in order, and commit after each. When something is missing, look for it in the records, then use the best substitute and carry on.
 3. Write the concept and draw the prototype in separate sessions or agents, so each starts with a clear context. Give each the full list of files to read.
 4. Keep `docs/venture.md` current: what the venture is, which stages are done, and links to the concept and the prototype. A new session carries on from there.

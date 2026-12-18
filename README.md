@@ -14,7 +14,7 @@ It runs five stages, each building on the one before:
 
 ## What you need
 
-- **Claude Code**, on a paid Claude plan or with an API key.
+- **Claude Code**, on a paid Claude plan or with an API key. Use Opus 5.5: `claude --model claude-opus-5-5`.
 - **git, Python 3 and pandoc.** On a Mac: `brew install pandoc`.
 - **An internet connection when a page opens.** Pages load Tailwind, React Flow and KaTeX from public servers.
 
@@ -30,6 +30,8 @@ The repo is private, so you need a GitHub account that has been given access. Si
 Then start a new Claude Code session.
 
 ## Use
+
+Read [HOWTO.md](HOWTO.md) first. It explains what to gather, which inputs work and how to iterate.
 
 Start Claude Code in the folder where your ventures should live, then:
 
@@ -59,3 +61,7 @@ claude --bg --name venture-<name> --permission-mode auto "/venture run <name> <t
 ## A partner's own documents
 
 Put confidential documents in `<name>/secure/`. The skill tells agents never to open that folder, and git ignores it. It does not disguise documents for you. Decide what agents may work from, remove what they should not see, and put the result in `<name>/data/raw/`.
+
+## Feedback
+
+Please open an issue: https://github.com/startupservices/venture-skill/issues. Leave out client names and confidential details.
